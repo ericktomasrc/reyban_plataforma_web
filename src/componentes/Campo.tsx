@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 
 interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
@@ -34,6 +34,19 @@ interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
  */
 export function Campo({ etiqueta, pista, mal, obligatorio, ...resto }: Props) {
   const id = useId()
+  // e293: toda contraseña lleva su «ojito» para ver lo que se escribió.
+  const esClave = resto.type === 'password'
+  const [verClave, setVerClave] = useState(false)
+
+  const input = (
+    <input
+      id={id}
+      aria-invalid={mal || undefined}
+      aria-required={obligatorio || undefined}
+      {...resto}
+      type={esClave && verClave ? 'text' : resto.type}
+    />
+  )
 
   return (
     <div className="campo">
@@ -41,12 +54,17 @@ export function Campo({ etiqueta, pista, mal, obligatorio, ...resto }: Props) {
         {etiqueta}
         {obligatorio && <Asterisco />}
       </label>
-      <input
-        id={id}
-        aria-invalid={mal || undefined}
-        aria-required={obligatorio || undefined}
-        {...resto}
-      />
+      {esClave ? (
+        <div className="campo-clave">
+          {input}
+          <button type="button" className="ver-clave" aria-controls={id} aria-pressed={verClave}
+                  aria-label={verClave ? 'Ocultar la contraseña' : 'Mostrar la contraseña'}
+                  title={verClave ? 'Ocultar' : 'Mostrar'}
+                  onClick={() => setVerClave(v => !v)}>
+            <Ojo tachado={verClave} />
+          </button>
+        </div>
+      ) : input}
       {pista && <span className={mal ? 'pista mal' : 'pista'}>{pista}</span>}
     </div>
   )
@@ -67,4 +85,16 @@ export function Campo({ etiqueta, pista, mal, obligatorio, ...resto }: Props) {
  */
 export function Asterisco() {
   return <span className="obligatorio" aria-hidden="true" title="Hace falta"> *</span>
+}
+
+/** El «ojito» de las contraseñas; tachado cuando ya se está viendo. */
+function Ojo({ tachado }: { tachado: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+      {tachado && <path d="M4 4l16 16" />}
+    </svg>
+  )
 }

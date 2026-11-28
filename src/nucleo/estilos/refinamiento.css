@@ -1312,3 +1312,12 @@ button, input, select, textarea {
 .volver-estudio:hover { color: var(--acento); }
 .cabecera .selector-tipo { flex: none; font-size: 10.5px; line-height: 1; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); color: #bfe0dc; text-transform: lowercase; letter-spacing: .02em; }
 .marco-negocio .cabecera .selector-empresa .selector-boton { max-width: 400px; }
+
+/* e293: el «ojito» de las contraseñas (en todos los <Campo type="password">). */
+.campo-clave { position: relative; }
+.campo-clave input { width: 100%; padding-right: 42px; }
+.ver-clave { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--tinta-3); cursor: pointer; }
+.ver-clave:hover { color: var(--tinta); background: var(--hundido); }
+.ver-clave:focus-visible { outline: 2px solid var(--acento); outline-offset: 0; }
+.campo-clave input { text-transform: none !important; letter-spacing: normal; }
