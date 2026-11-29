@@ -479,6 +479,10 @@ export const documentosServicio = {
   anular: (id: string, motivo: string) =>
     api.crear<{ mensaje: string }>(`/api/facturacion/documentos/${id}/anular`, { motivo }),
 
+  /** 29 nov (e296): «Ya lo corregí» en el aviso de rechazo. El comprobante no cambia. */
+  rechazoRevisado: (id: string) =>
+    api.crear<{ mensaje: string }>(`/api/facturacion/documentos/${id}/rechazo-revisado`, {}),
+
   /** 18 oct: subir el último número de una serie (error 1033). Solo hacia arriba. */
   ajustarSerie: (tipoComprobante: string, serie: string, ultimoCorrelativo: number, motivo: string) =>
     api.crear<{ mensaje: string; siguiente: string }>('/api/facturacion/series/ajustar',

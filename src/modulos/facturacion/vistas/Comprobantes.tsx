@@ -10,6 +10,7 @@ import { ErrorApi } from '../../../nucleo/api/errores'
 import { Si } from '../../../nucleo/autorizacion/Protegido'
 import { Permisos } from '../../../nucleo/autorizacion/permisos'
 import { fecha } from '../../../nucleo/formato/fechas'
+import { useConfirmar } from '../../../nucleo/hooks/useConfirmar'
 import { EstadoComprobante } from '../componentes/EstadoComprobante'
 import { documentosServicio } from '../servicios/facturacionServicio'
 import type { Atrasado, PaginaDocumentos } from '../tipos'
@@ -118,6 +119,32 @@ export function Comprobantes() {
   useEffect(() => {
     inicioServicio.resumen().then(setResumen).catch(() => { /* sin resumen */ })
   }, [])
+
+  // 29 NOV (e296): «YA LO CORREGÍ». Quita el aviso de ESE comprobante para
+  // toda la empresa; el comprobante sigue «Rechazado» en la lista. Si sale
+  // otro rechazo, el aviso vuelve, solo para el nuevo.
+  const { pedir, dialogo: confirmacion } = useConfirmar()
+  const [marcando, setMarcando] = useState(false)
+  const [errorRechazo, setErrorRechazo] = useState<string>()
+  async function yaLoCorregi() {
+    const r = resumen?.ultimoRechazo
+    if (!r) return
+    const ok = await pedir({
+      titulo: '¿Ya lo corregiste?',
+      mensaje: <>El aviso de <strong className="mono">{r.numero ?? 'este comprobante'}</strong> dejará de salir para todos en la empresa. El comprobante sigue en la lista como «Rechazado».</>,
+      confirmar: 'Sí, ya lo corregí',
+    })
+    if (!ok) return
+    setMarcando(true); setErrorRechazo(undefined)
+    try {
+      await documentosServicio.rechazoRevisado(r.id)
+      setResumen(await inicioServicio.resumen())
+    } catch (e) {
+      setErrorRechazo(e instanceof ErrorApi ? e.message : 'No se pudo guardar. Inténtalo de nuevo.')
+    } finally {
+      setMarcando(false)
+    }
+  }
 
   const filtrarEstado = (v: string) => { setEstado(v); setPagina(1) }
 
@@ -247,15 +274,22 @@ export function Comprobantes() {
         </div>
       )}
 
-      {resumen?.ultimoRechazo && resumen.rechazados > 0 && (
+      {resumen?.ultimoRechazo && (
         <div className="cmp-rechazo" role="status">
           <span>
-            <strong className="mono">{resumen.ultimoRechazo.numero ?? 'Un comprobante'}</strong> fue rechazado por SUNAT
-            {resumen.ultimoRechazo.mensaje ? <>: {resumen.ultimoRechazo.mensaje}</> : '.'}
+            SUNAT rechazó <strong className="mono">{resumen.ultimoRechazo.numero ?? 'un comprobante'}</strong>.
+            {' '}Revisa qué pasó y emítelo de nuevo.
           </span>
           <Link to={`/facturacion/comprobantes/${resumen.ultimoRechazo.id}`}>Ver qué pasó</Link>
+          <Si puede={Permisos.Facturacion.Emitir}>
+            <button type="button" className="cmp-rechazo-listo" disabled={marcando} onClick={yaLoCorregi}>
+              {marcando ? 'Guardando…' : 'Ya lo corregí'}
+            </button>
+          </Si>
         </div>
       )}
+      {errorRechazo && <Aviso>{errorRechazo}</Aviso>}
+      {confirmacion}
 
       <div className="cmp-caja">
       <div className="cmp-chips" role="group" aria-label="Estado">

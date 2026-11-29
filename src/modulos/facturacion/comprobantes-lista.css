@@ -26,6 +26,10 @@
   background: var(--peligro-suave); border: 1px solid var(--peligro-borde, #f3cfcd); color: var(--peligro); }
 .cmp-rechazo span { flex: 1 1 260px; min-width: 0; color: var(--tinta); }
 .cmp-rechazo a { color: var(--peligro); font-weight: 650; white-space: nowrap; }
+.cmp-rechazo-listo { background: none; border: 0; padding: 0; font: inherit; font-weight: 600;
+  color: var(--tinta-2); cursor: pointer; white-space: nowrap; }
+.cmp-rechazo-listo:hover:not(:disabled) { color: var(--tinta); text-decoration: underline; }
+.cmp-rechazo-listo:disabled { opacity: .6; cursor: default; }
 
 /* La caja: pastillas de estado, filtros y tabla juntos. */
 .cmp-caja { background: var(--superficie, #fff); border: 1px solid var(--borde, #e2e8ea); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
