@@ -93,7 +93,8 @@ export function VerComprobante() {
   const [recienEmitido] = useState(() => !!(ubicacion.state as { reciente?: string } | null)?.reciente)
 
   // 043: recién emitido y marcado «por WhatsApp»: se intenta abrir solo.
-  const [abrirWhatsapp] = useState(() => !!(ubicacion.state as { abrirWhatsapp?: boolean } | null)?.abrirWhatsapp)
+  // e295: WhatsApp ya no se abre solo al emitir (confundía, y salía aunque SUNAT
+  // después lo rechazara): queda el botón «Enviar por WhatsApp» en su tarjeta.
 
   useEffect(() => {
     const reciente = (ubicacion.state as { reciente?: string } | null)?.reciente
@@ -619,7 +620,7 @@ export function VerComprobante() {
           <ArchivosComprobante d={d} recienEmitido={recienEmitido} />
 
           {/* --- 043: WhatsApp ----------------------------------------------------- */}
-          <PanelWhatsapp d={d} autoAbrir={abrirWhatsapp} onCambio={cargar} />
+          <PanelWhatsapp d={d} autoAbrir={false} onCambio={cargar} />
         </aside>
       </div>
 
