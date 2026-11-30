@@ -9,6 +9,7 @@ import { ListaOperaciones } from '../componentes/ListaOperaciones'
 import { useEstadoInventario } from '../componentes/usoInventario'
 import '../inventario.css'
 import '../../facturacion/comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /** 052 — INGRESOS POR COMPRA: la lista, con lo más nuevo arriba. */
 export function Ingresos() {
@@ -22,7 +23,7 @@ export function Ingresos() {
     <div className="inv-pagina">
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Ingresos por compra</h1>
+          <h1 className="titulo-pagina">Ingresos por compra<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">Cuando te llega mercadería de un proveedor, la anotas aquí y el stock sube. Ejemplo: llegaron 24 gaseosas → un ingreso de 24. Solo se anota la factura del proveedor: no se envía nada a SUNAT.</p>
         </div>
         <Si puede={Permisos.Inventario.Ingresar}>

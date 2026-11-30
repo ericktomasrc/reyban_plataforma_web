@@ -16,6 +16,7 @@ import { documentosServicio } from '../servicios/facturacionServicio'
 import type { Atrasado, PaginaDocumentos } from '../tipos'
 import { inicioServicio, type Resumen } from '../../inicio/servicios/inicioServicio'
 import '../comprobantes-lista.css'
+import { EtiquetaSucursal, useEnSucursal } from '../../../componentes/EtiquetaSucursal'
 
 const TIPOS: Record<string, string> = { '01': 'Factura', '03': 'Boleta', '07': 'Nota de crédito', '08': 'Nota de débito' }
 
@@ -53,6 +54,7 @@ function plazo(a: Atrasado): string {
  */
 export function Comprobantes() {
   const navegar = useNavigate()
+  const enSucursal = useEnSucursal()   // e297
 
   const [estado, setEstado] = useState('')
   const [tipo, setTipo] = useState('')   // 031: filtro por tipo (notas de crédito)
@@ -186,7 +188,7 @@ export function Comprobantes() {
         {/* Sin pestañas desde el 12 de octubre: Comprobantes, Clientes y
             Productos están en el menú de la izquierda. */}
         <div>
-          <h1 className="titulo-pagina">Comprobantes</h1>
+          <h1 className="titulo-pagina">Comprobantes<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">Facturas, boletas y notas que emitiste, con su respuesta de SUNAT.</p>
         </div>
 
@@ -255,7 +257,7 @@ export function Comprobantes() {
       {resumen && (
         <div className="cmp-mes" aria-label={`Resumen de ${nombreMes(resumen.desde)}`}>
           <button type="button" className="cmp-mes-dato" onClick={() => filtrarEstado('')}>
-            <span>Vendido en {nombreMes(resumen.desde)}</span>
+            <span>Vendido en {nombreMes(resumen.desde)}{enSucursal}</span>
             <strong className="mono">S/ {miles.format(resumen.vendido)}</strong>
             <small>
               {resumen.emitidos} comprobante{resumen.emitidos === 1 ? '' : 's'}

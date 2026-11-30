@@ -18,6 +18,7 @@ import {
   reportesServicio, type Filtros, type NombreReporte, type ReporteClientes, type ReporteMiDia,
   type ReporteProductos, type ReporteSucursales, type ReporteVendedores, type ReporteVentas,
 } from '../servicios/reportesServicio'
+import { EtiquetaSucursal, useEnSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /**
  * 032 — REPORTES, entrega 1: «Mi negocio» (maqueta aprobada el 18 oct 2026).
@@ -249,7 +250,7 @@ export function Marco<T extends ConFiltro>({ titulo, reporte, r, conFechas = tru
       </header>
 
       <div className="encabezado-pagina">
-        <h1 className="titulo-pagina">{titulo}</h1>
+        <h1 className="titulo-pagina">{titulo}<EtiquetaSucursal /></h1>
       </div>
 
       <div className="filtros filtros-reporte">
@@ -369,12 +370,13 @@ export function Marco<T extends ConFiltro>({ titulo, reporte, r, conFechas = tru
 // =============================================================================
 export function ReporteMiDiaPagina() {
   const r = useReporte<ReporteMiDia>('mi-dia', false)
+  const enSucursal = useEnSucursal()   // e297
   return (
     <Marco titulo={`Mi día · ${fecha(r.hoy)}`} reporte="mi-dia" r={r} conFechas={false}>
       {d => (
         <>
           <div className="cifras-reporte">
-            <Cifra titulo="Vendido hoy" valor={`${d.moneda === 'USD' ? 'US$' : 'S/'} ${dinero(d.total)}`} />
+            <Cifra titulo={`Vendido hoy${enSucursal}`} valor={`${d.moneda === 'USD' ? 'US$' : 'S/'} ${dinero(d.total)}`} />
             <Cifra titulo="Facturas" valor={d.facturas} />
             <Cifra titulo="Boletas" valor={d.boletas} />
             <Cifra titulo="Notas de crédito" valor={d.notas} />
@@ -425,6 +427,7 @@ export function ReporteMiDiaPagina() {
 // =============================================================================
 export function ReporteVentasPagina() {
   const r = useReporte<ReporteVentas>('ventas', true)
+  const enSucursal = useEnSucursal()   // e297
   return (
     <Marco titulo="Tablero de ventas" reporte="ventas" r={r}>
       {d => {
@@ -433,7 +436,7 @@ export function ReporteVentasPagina() {
         return (
           <>
             <div className="cifras-reporte">
-              <Cifra titulo="Ventas del periodo" valor={`${s} ${dinero(d.kpis.total)}`}
+              <Cifra titulo={`Ventas del periodo${enSucursal}`} valor={`${s} ${dinero(d.kpis.total)}`}
                      nota={cambio === null ? 'sin ventas en el periodo anterior'
                        : `${cambio >= 0 ? '+' : ''}${cambio.toFixed(0)} % vs. ${fecha(d.anterior.desde)} – ${fecha(d.anterior.hasta)}`} />
               <Cifra titulo="Comprobantes" valor={d.kpis.facturas + d.kpis.boletas}
@@ -446,7 +449,7 @@ export function ReporteVentasPagina() {
 
             <div className="dos-reporte">
               <div className="bloque">
-                <h2 className="subtitulo">Ventas por día ({s})</h2>
+                <h2 className="subtitulo">Ventas por día{enSucursal} ({s})</h2>
                 <GraficoLinea etiquetaValor={`Vendido (${s})`}
                               puntos={d.porDia.map(p => ({ etiqueta: fecha(p.fecha).slice(0, 5), valor: p.total }))} />
               </div>

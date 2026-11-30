@@ -13,6 +13,7 @@ import { SelectorUbigeo, buscarUbigeo } from '../../../nucleo/ubigeo/SelectorUbi
 import { FilaRegla, GrupoRegla } from '../../planes/componentes/Reglas'
 import { soles } from '../../../nucleo/planes/planes'
 import { NOMBRE_TIPO, miEmpresaServicio, type ComprobanteCobro, type DatosMiEmpresa, type MiEmpresa } from '../servicios/miEmpresaServicio'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 type Seccion = 'datos' | 'facturacion' | 'series' | 'comprobantes'
 
@@ -54,7 +55,7 @@ export function MiEmpresaPagina() {
     <>
       <div className="encabezado-pagina">
         <div>
-          <h1 className="titulo-pagina">Mi empresa · {actual.titulo}</h1>
+          <h1 className="titulo-pagina">Mi empresa · {actual.titulo}<EtiquetaSucursal empresa /></h1>
           <p className="secundario">
             La empresa de Reyban que cobra los planes y emite la factura o boleta de cada pago. No es una de tus clientes:
             esas están en <Link to="/admin/empresas">Empresas</Link>.

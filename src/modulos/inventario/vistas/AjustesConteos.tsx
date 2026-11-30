@@ -21,6 +21,7 @@ import '../../facturacion/comprobantes-lista.css'
 import { CapaOcupado } from '../../../componentes/CapaOcupado'
 import { ListaConfirmar } from '../../../componentes/ListaConfirmar'
 import { useConfirmar } from '../../../nucleo/hooks/useConfirmar'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 type Pestana = 'ajuste' | 'inicial' | 'conteo' | 'historial'
 const numero = (s: string) => { const n = Number(s.replace(',', '.')); return Number.isFinite(n) ? n : NaN }
@@ -55,7 +56,7 @@ export function AjustesConteos() {
     <div className="inv-pagina">
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Ajustes y conteos</h1>
+          <h1 className="titulo-pagina">Ajustes y conteos<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">Aquí corriges el stock cuando lo que hay en tus estantes no cuadra con el sistema. Ejemplo: se rompieron 2 botellas → «Ajuste», sale 2.</p>
         </div>
       </div>

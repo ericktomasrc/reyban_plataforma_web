@@ -18,6 +18,7 @@ import {
   CATEGORIAS, NOMBRE_CATEGORIA, NOMBRE_TIPO, TIPOS_COMPROBANTE, comprasServicio,
   type ClaseCompra, type Compra, type PaginaCompras,
 } from './comprasServicio'
+import { EtiquetaSucursal } from '../../componentes/EtiquetaSucursal'
 
 /**
  * e178 (059) — COMPRAS Y GASTOS: lo que la empresa compra y gasta, con o sin
@@ -72,7 +73,7 @@ export function Compras() {
     <>
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Compras y gastos</h1>
+          <h1 className="titulo-pagina">Compras y gastos<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">
             Las facturas de tus proveedores y los gastos del día a día. Con esto sale tu Registro de Compras.{' '}
             <Link to="/reportes/compras">Ver el reporte</Link>

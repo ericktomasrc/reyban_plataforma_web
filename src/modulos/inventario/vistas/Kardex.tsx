@@ -10,6 +10,7 @@ import { useMensaje } from '../../../nucleo/mensajes/ProveedorMensajes'
 import { cantidad, inventarioServicio, NOMBRE_MOVIMIENTO, type FilaKardex, type Kardex as DatosKardex } from '../servicios/inventarioServicio'
 import '../inventario.css'
 import '../../facturacion/comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 const enLima = (iso: string) =>
   new Date(iso).toLocaleString('es-PE', { timeZone: 'America/Lima', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -62,7 +63,7 @@ export function Kardex() {
       <Link to="/inventario" className="enlace-volver">← Stock</Link>
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Kardex{p ? ` · ${p.descripcion}` : ''}</h1>
+          <h1 className="titulo-pagina">Kardex{p ? ` · ${p.descripcion}` : ''}<EtiquetaSucursal /></h1>
           {p && (
             <p className="bajada-pagina">
               {p.codigo} · {p.unidadMedida} · cada entrada y salida, con el documento que la causó. Nada se borra: un error se corrige con otro movimiento.

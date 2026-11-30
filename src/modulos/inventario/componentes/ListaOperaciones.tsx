@@ -7,6 +7,7 @@ import { Paginacion } from '../../../componentes/Paginacion'
 import { ErrorApi } from '../../../nucleo/api/errores'
 import { fecha } from '../../../nucleo/formato/fechas'
 import { cantidad, inventarioServicio, PREFIJO_OPERACION, type FilaOperacion, type PaginaDe } from '../servicios/inventarioServicio'
+import { useSucursalArriba } from '../../../componentes/EtiquetaSucursal'
 
 const ESTADOS: Record<FilaOperacion['estado'], string> = {
   registrada: 'Registrado', anulada: 'Anulado', abierto: 'Abierto', cerrado: 'Cerrado',
@@ -23,6 +24,7 @@ export function ListaOperaciones({ tipo, recargar = 0 }: { tipo: 'ingreso' | 'aj
   const [desde, setDesde] = useState('')
   const [hasta, setHasta] = useState('')
   const [sucursal, setSucursal] = useState('')
+  const arriba = useSucursalArriba()   // e297: con una sucursal elegida arriba, la columna sobra
   const [pagina, setPagina] = useState(1)
   const [porPagina, setPorPagina] = useState(20)
   const [datos, setDatos] = useState<PaginaDe<FilaOperacion>>()
@@ -72,7 +74,7 @@ export function ListaOperaciones({ tipo, recargar = 0 }: { tipo: 'ingreso' | 'aj
           <table className="tabla">
             <thead>
               <tr>
-                <th>Número</th><th>Fecha</th><th>Sucursal</th>
+                <th>Número</th><th>Fecha</th>{!arriba && <th>Sucursal</th>}
                 <th>{tipo === 'ingreso' ? 'Proveedor · su factura' : 'Motivo'}</th>
                 <th className="num">Productos</th>
                 {tipo === 'ingreso' && <th className="num">Costo anotado</th>}
@@ -87,7 +89,7 @@ export function ListaOperaciones({ tipo, recargar = 0 }: { tipo: 'ingreso' | 'aj
                     {tipo === 'ajuste' && <div className="secundario">{PREFIJO_OPERACION[o.tipo]}</div>}
                   </td>
                   <td>{fecha(o.fecha)}<div className="secundario">{o.usuario ?? ''}</div></td>
-                  <td>{o.sucursal}</td>
+                  {!arriba && <td>{o.sucursal}</td>}
                   <td>
                     {tipo === 'ingreso'
                       ? <>{o.proveedor ?? <span className="vacio">Sin proveedor</span>}{o.documentoProveedor && <div className="secundario mono">{o.documentoProveedor}</div>}</>

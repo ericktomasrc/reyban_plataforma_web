@@ -17,6 +17,7 @@ import '../inventario.css'
 import '../../facturacion/comprobantes-lista.css'
 import { ListaConfirmar } from '../../../componentes/ListaConfirmar'
 import { useConfirmar } from '../../../nucleo/hooks/useConfirmar'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 const enLima = (iso: string) =>
   new Date(iso).toLocaleString('es-PE', { timeZone: 'America/Lima', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -73,7 +74,7 @@ export function Traslados() {
     <div className="inv-pagina">
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Traslados</h1>
+          <h1 className="titulo-pagina">Traslados<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">
             Para llevar mercadería de una sucursal a otra. Ejemplo: mandas 10 masas de la Tienda 1 a la Tienda 2 con una guía de remisión
             (motivo «traslado entre establecimientos»). Al llegar, la Tienda 2 pulsa «Recibí» y su stock sube.

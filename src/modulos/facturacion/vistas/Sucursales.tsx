@@ -15,6 +15,7 @@ import { SelectorUbigeo, buscarUbigeo, legible } from '../../../nucleo/ubigeo/Se
 import { sucursalesServicio } from '../servicios/facturacionServicio'
 import type { LocalSunat, Sucursal } from '../servicios/facturacionServicio'
 import '../comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 const NOMBRE_TIPO: Record<string, string> = { '01': 'Factura', '03': 'Boleta', '07': 'N. crédito', '08': 'N. débito', '09': 'Guía', '31': 'Guía transp.' }
 
@@ -132,7 +133,7 @@ export function Sucursales() {
     <>
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Sucursales{sucursales.length > 0 && <span className="lst-cuenta">{sucursales.length} en total</span>}</h1>
+          <h1 className="titulo-pagina">Sucursales{sucursales.length > 0 && <span className="lst-cuenta">{sucursales.length} en total</span>}<EtiquetaSucursal empresa /></h1>
           <p className="bajada-pagina">Los locales de tu empresa en tu ficha RUC. Todos emiten con el mismo RUC.</p>
         </div>
         {gestiona && <Boton onClick={() => setEditando('nueva')}>Nueva sucursal</Boton>}

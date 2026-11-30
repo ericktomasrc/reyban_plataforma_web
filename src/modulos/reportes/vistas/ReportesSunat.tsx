@@ -12,6 +12,7 @@ import {
   reportesServicio, type ReporteAnulados, type ReporteIgv, type ReportePersonasNotas, type ReporteProblemas, type ReporteRegistro,
 } from '../servicios/reportesServicio'
 import { Marco, useReporte, type Busqueda } from './Reportes'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /**
  * 034 — REPORTES, entrega 2: «SUNAT y contabilidad».
@@ -379,7 +380,7 @@ export function ReporteDescargaPagina() {
 
   return (
     <div className="reporte">
-      <div className="encabezado-pagina"><h1 className="titulo-pagina">Descarga masiva</h1></div>
+      <div className="encabezado-pagina"><h1 className="titulo-pagina">Descarga masiva<EtiquetaSucursal /></h1></div>
       <div className="bloque">
         <p>Un archivo <strong>.zip</strong> con los comprobantes del periodo, en carpetas XML, CDR y PDF. Hasta 200 comprobantes por vez.</p>
         <div className="filtros">

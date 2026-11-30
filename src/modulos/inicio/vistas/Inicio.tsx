@@ -21,6 +21,7 @@ import type { DocumentoEnLista } from '../../facturacion/tipos'
 import { Paginacion } from '../../../componentes/Paginacion'
 import { TarjetaTope } from '../../planes/componentes/TopeComprobantes'
 import '../bienvenida.css'
+import { EtiquetaSucursal, useEnSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /**
  * EL INICIO.
@@ -70,6 +71,7 @@ export function Inicio() {
 
 function Tablero() {
   const { usuario, empresa, cuenta, menu } = useYo()
+  const enSucursal = useEnSucursal()   // e297
   const { puede } = useSesion()
 
   const facturacion = menu.some(m => m.codigo === 'facturacion')
@@ -120,7 +122,7 @@ function Tablero() {
     <div className={cuenta ? 'tablero-negocio' : undefined}>
       <div className="cabecera-bandeja">
         <div>
-          <h1 className="titulo-pagina titulo-serif">{saludo()}, <span className="nombre-saludo">{usuario.nombre.split(' ')[0]}</span></h1>
+          <h1 className="titulo-pagina titulo-serif">{saludo()}, <span className="nombre-saludo">{usuario.nombre.split(' ')[0]}</span><EtiquetaSucursal /></h1>
           <p className="bajada-pagina">
             <strong>{empresa!.nombre}</strong>
             {datos?.ambiente === 'produccion' && <> emite en <strong>producción</strong></>}
@@ -150,7 +152,7 @@ function Tablero() {
           <div className="resumen-bandeja resumen-inicio con-filtros">
             <div className="destacado">
               <IconoIndicador tipo="venta" />
-              <span>Vendido en {mes}</span>
+              <span>Vendido en {mes}{enSucursal}</span>
               <strong className="mono">S/ {soles(datos.vendido)}</strong>
               <span>
                 con IGV · {datos.emitidos} comprobante{datos.emitidos === 1 ? '' : 's'}

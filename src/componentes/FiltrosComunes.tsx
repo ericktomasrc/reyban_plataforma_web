@@ -1,4 +1,5 @@
 import { useYo } from '../nucleo/sesion/SesionContexto'
+import { useSucursalArriba } from './EtiquetaSucursal'
 
 /**
  * 24 OCT — Los filtros que se repiten en las listas: rango de fechas y
@@ -26,7 +27,9 @@ export function FiltroFechas({ desde, hasta, onDesde, onHasta }: {
 
 export function FiltroSucursal({ valor, onCambio }: { valor: string; onCambio: (v: string) => void }) {
   const { alcance } = useYo()
-  if (!alcance || alcance.sucursales.length <= 1) return null
+  // e297: con una sucursal elegida arriba, este filtro sobra (y se limpia).
+  const arriba = useSucursalArriba(valor, onCambio)
+  if (!alcance || alcance.sucursales.length <= 1 || arriba) return null
   return (
     <label>
       <span>Sucursal</span>

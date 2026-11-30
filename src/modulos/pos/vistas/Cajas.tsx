@@ -13,6 +13,7 @@ import { ArqueoSistemaTabla, TablaVentas } from './PuntoDeVenta'
 import { Permisos } from '../../../nucleo/autorizacion/permisos'
 import { useSesion } from '../../../nucleo/sesion/SesionContexto'
 import '../pos.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /**
  * e173 (055) — CAJAS: las aperturas y cierres (las mías, o de todas las
@@ -41,7 +42,7 @@ export function Cajas() {
     <>
       <div className="encabezado-pagina">
         <div>
-          <h1 className="titulo-pagina">Cajas</h1>
+          <h1 className="titulo-pagina">Cajas<EtiquetaSucursal /></h1>
           <p className="secundario">Aperturas y cierres. Toca una para ver su arqueo, sus ventas y sus movimientos.</p>
         </div>
         <div className="pos-cab-acciones">

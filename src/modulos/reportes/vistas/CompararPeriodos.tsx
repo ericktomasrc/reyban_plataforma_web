@@ -8,6 +8,7 @@ import { inventarioServicio } from '../../inventario/servicios/inventarioServici
 import { Cifra, dinero } from '../componentes/Graficos'
 import { reportesServicio, type ReporteVentas } from '../servicios/reportesServicio'
 import '../reportes.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /**
  * e176 — COMPARAR DOS PERIODOS. Lo mismo del Tablero de ventas, lado a lado:
@@ -103,7 +104,7 @@ export function CompararPeriodosPagina() {
     <div className="reporte">
       <div className="encabezado-pagina">
         <div>
-          <h1 className="titulo-pagina">Comparar periodos</h1>
+          <h1 className="titulo-pagina">Comparar periodos<EtiquetaSucursal /></h1>
           <p className="secundario">Lo del <Link to="/reportes/ventas">Tablero de ventas</Link>, de dos periodos lado a lado.</p>
         </div>
       </div>

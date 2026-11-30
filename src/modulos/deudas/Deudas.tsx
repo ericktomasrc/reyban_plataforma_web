@@ -16,6 +16,7 @@ import {
   MEDIOS, NOMBRE_MEDIO, deudasServicio,
   type DetalleDeuda, type Deuda, type FiltroDeuda, type Lado, type MedioPago, type PaginaDeudas, type PagoDeuda,
 } from './deudasServicio'
+import { EtiquetaSucursal } from '../../componentes/EtiquetaSucursal'
 
 /**
  * e267 (090) — COBROS Y PAGOS. «Por cobrar»: lo que te deben (facturas y
@@ -85,7 +86,7 @@ export function Deudas({ lado }: { lado: Lado }) {
                 {c.pendientes} {c.pendientes === 1 ? 'deuda' : 'deudas'} · {c.personas} {cobrar ? (c.personas === 1 ? 'cliente' : 'clientes') : (c.personas === 1 ? 'proveedor' : 'proveedores')}
               </span>
             )}
-          </h1>
+          <EtiquetaSucursal /></h1>
           <p className="bajada-pagina">
             {cobrar
               ? <>Lo que te deben tus clientes: las facturas y boletas emitidas <strong>al crédito</strong> y las notas de venta <strong>fiadas</strong>. Las ventas al contado no aparecen aquí.</>

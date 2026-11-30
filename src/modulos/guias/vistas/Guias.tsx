@@ -14,6 +14,7 @@ import { EstadoGuia } from '../componentes/EstadoGuia'
 import { guiasServicio, type PaginaGuias } from '../servicios/guiasServicio'
 import '../guias.css'
 import '../../facturacion/comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /** Diseño 15 nov: el motivo de traslado (catálogo 20) con su nombre corto; el código queda en el «title». */
 const MOTIVO: Record<string, string> = {
@@ -86,7 +87,7 @@ export function Guias() {
     <>
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Guías de remisión{(c?.todas ?? 0) > 0 && <span className="lst-cuenta">{c?.todas} en total</span>}</h1>
+          <h1 className="titulo-pagina">Guías de remisión{(c?.todas ?? 0) > 0 && <span className="lst-cuenta">{c?.todas} en total</span>}<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">De dónde sale la mercadería, a dónde va, quién la lleva y qué va dentro.</p>
         </div>
         <Si puede={Permisos.Guias.Emitir}>

@@ -16,6 +16,7 @@ import {
 } from '../servicios/inventarioServicio'
 import '../inventario.css'
 import '../../facturacion/comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /**
  * 052 — STOCK POR SUCURSAL (diseño aprobado el 24 oct).
@@ -102,7 +103,7 @@ export function Stock() {
     <div className="inv-pagina">
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Stock{totalTodos !== undefined && !q && !categoria && <span className="lst-cuenta">{totalTodos} {totalTodos === 1 ? 'producto' : 'productos'}</span>}</h1>
+          <h1 className="titulo-pagina">Stock{totalTodos !== undefined && !q && !categoria && <span className="lst-cuenta">{totalTodos} {totalTodos === 1 ? 'producto' : 'productos'}</span>}<EtiquetaSucursal /></h1>
           <p className="bajada-pagina">Cuánto tienes para vender en cada sucursal, hoy. Sube con los ingresos y baja con cada venta. Solo salen los productos marcados «Controla stock».</p>
         </div>
         <div className="acciones-guia">

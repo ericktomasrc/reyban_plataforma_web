@@ -14,6 +14,7 @@ import { productosServicio } from '../servicios/facturacionServicio'
 import type { CatalogosSunat, ProductoEnLista } from '../tipos'
 import { inventarioServicio, type Categoria } from '../../inventario/servicios/inventarioServicio'
 import '../comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /** Diseño 15 nov: el precio con S/ y de 2 a 4 decimales (los que tiene). */
 const precio = new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
@@ -181,7 +182,7 @@ export function Productos() {
         {/* Sin pestañas desde el 12 de octubre: Comprobantes, Clientes y
             Productos están en el menú de la izquierda. */}
         <div>
-          <h1 className="titulo-pagina">Productos{total > 0 && <span className="lst-cuenta">{total} en total</span>}</h1>
+          <h1 className="titulo-pagina">Productos{total > 0 && <span className="lst-cuenta">{total} en total</span>}<EtiquetaSucursal empresa /></h1>
           <p className="bajada-pagina">
             Lo que vendes, con su precio y su IGV.
             {inventario ? ' El stock está en Inventario › Stock.' : ''}

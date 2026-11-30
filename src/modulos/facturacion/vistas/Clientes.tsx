@@ -13,6 +13,7 @@ import { clientesServicio, productosServicio } from '../servicios/facturacionSer
 import type { CatalogosSunat, ClienteEnLista } from '../tipos'
 import { whatsappLegible } from '../componentes/PanelWhatsapp'
 import '../comprobantes-lista.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 /** Catálogo 06, solo para mostrar. */
 const TIPOS: Record<string, string> = {
@@ -164,7 +165,7 @@ export function Clientes() {
         {/* Sin pestañas desde el 12 de octubre: Comprobantes, Clientes y
             Productos están en el menú de la izquierda. */}
         <div>
-          <h1 className="titulo-pagina">Clientes{total > 0 && <span className="lst-cuenta">{total} en total</span>}</h1>
+          <h1 className="titulo-pagina">Clientes{total > 0 && <span className="lst-cuenta">{total} en total</span>}<EtiquetaSucursal empresa /></h1>
           <p className="bajada-pagina">Las personas y empresas a las que les facturas.</p>
         </div>
 

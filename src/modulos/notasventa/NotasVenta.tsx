@@ -14,6 +14,7 @@ import '../deudas/deudas.css'
 import './notas-venta.css'
 import { claseEstado, detalleNota, dinero, enLima } from './formatoNotas'
 import { NOMBRE_ESTADO, notasVentaServicio, type FiltroNota, type PaginaNotas } from './notasVentaServicio'
+import { EtiquetaSucursal } from '../../componentes/EtiquetaSucursal'
 
 /**
  * e282 (097) — NOTAS DE VENTA. Vender sin comprobante electrónico: al fiado,
@@ -68,7 +69,7 @@ export function NotasVenta() {
           <h1 className="titulo-pagina">
             Notas de venta
             {c && c.notasMes > 0 && <span className="lst-cuenta">{c.notasMes} este mes</span>}
-          </h1>
+          <EtiquetaSucursal /></h1>
           <p className="bajada-pagina">
             Para vender al fiado, separar un pedido o vender sin comprobante electrónico todavía. <strong>No se envía a SUNAT</strong>:
             cuando el cliente lo pida, la conviertes en boleta o factura.

@@ -25,6 +25,7 @@ import { NOMBRE_ALCANCE } from '../tipos'
 import type { UsuarioEnLista } from '../tipos'
 import '../../facturacion/comprobantes-lista.css'
 import '../personal.css'
+import { EtiquetaSucursal } from '../../../componentes/EtiquetaSucursal'
 
 const NIVEL: Record<string, string> = { dueno: 'Dueño', colaborador_admin: 'Colaborador administrador', colaborador: 'Colaborador' }
 
@@ -249,7 +250,7 @@ export function ListaUsuarios() {
     <div className="per-pagina">
       <div className="encabezado-pagina cmp-encab">
         <div>
-          <h1 className="titulo-pagina">Personal de la empresa{todos.length > 0 && <span className="lst-cuenta">{todos.length} {todos.length === 1 ? 'persona' : 'personas'}</span>}</h1>
+          <h1 className="titulo-pagina">Personal de la empresa{todos.length > 0 && <span className="lst-cuenta">{todos.length} {todos.length === 1 ? 'persona' : 'personas'}</span>}<EtiquetaSucursal empresa /></h1>
           <p className="bajada-pagina">
             {opciones.datos?.restringido
               ? 'Solo ves y agregas personal de tus sucursales.'
